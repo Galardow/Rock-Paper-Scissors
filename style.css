@@ -1,0 +1,43 @@
+:root {
+    box-sizing: border-box;
+}
+
+html, body, * {
+    margin: 0;
+    padding: 0;
+}
+
+#app {
+    height: 100vh;
+}
+
+.summary {
+    border:10px solid black;
+    height: 400px;
+    width: 400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.games {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.option {
+    margin: 10px 15px;
+    padding: 25px;
+    width: 30%;
+    font-size: 50px;
+    background-color: black;
+    text-align: center;
+}
+
+.option:hover {
+    cursor: pointer;
+    background-color: black;
+    transform: scale(105%);
+    transition:cubic-bezier(0.075, 0.82, 0.165, 1) ease-in-out;
+}

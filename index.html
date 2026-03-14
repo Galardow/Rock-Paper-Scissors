@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="app">
+        <div class="summary">
+            <h1 class="title">Rock Paper Scissors</h1>
+            <h1 id="inGame"></h1>
+            <h1 id="result"></h1>
+        </div>
+        <div class="games">
+            <div class="option" onclick="pickOption('✋🏻')">✋🏻</div>
+            <div class="option" onclick="pickOption('✌🏻')">✌🏻</div>
+            <div class="option" onclick="pickOption('✊🏻')">✊🏻</div>
+        </div>
+    </div>
+
+    <script>
+        class Start{
+            constructor(){
+                this.playerName = "You"
+                this.botName = "Bot"
+                this.playerOption;
+                this.botOption;
+                this.winner = ""
+            }
+            get getBotOption() {
+                return this.botOption;
+            }
+            set setBotOption(option) {
+                this.botOption = option;
+            }
+            get getplayerOption() {
+                return this.playerOption;
+            }
+            set setplayerOption(option) {
+                this.playerOption = option;
+            }
+            botBrain() {
+                const option = ["✋🏻", "✌🏻", "✊🏻"];
+                const bot = option[Math.floor(Math.random() * option.length)];
+                return bot;
+            }
+            winCalculation() {
+                if(this.botOption == "✋🏻" && this.playerOption == "✌🏻"){
+                    return this.winner = this.playerName
+                } else if(this.botOption == "✋🏻" && this.playerOption == "✊🏻"){
+                    return this.winner = this.botName
+                } else if(this.botOption == "✌🏻" && this.playerOption == "✋🏻"){
+                    return this.winner = this.botName
+                } else if(this.botOption == "✌🏻" && this.playerOption == "✊🏻"){
+                    return this.winner = this.playerName
+                } else if(this.botOption == "✊🏻" && this.playerOption == "✋🏻"){
+                    return this.winner = this.playerName
+                } else if(this.botOption == "✊🏻" && this.playerOption == "✌🏻"){
+                    return this.winner = this.botName
+                } else{
+                   return this.winner = "draw"
+                }
+            }
+            matchResult() {
+                if (this.winner != "draw") {
+                    return `${this.winner} Win`;
+            }   else {
+                    return `Draw`;
+            }
+        }
+        }
+        function pickOption(params) {
+            const start = new Start();
+            start.setplayerOption = params;
+            start.setBotOption = start.botBrain();
+            start.winCalculation();
+            console.log(`player: ${start.getplayerOption} vs bot: ${start.getBotOption}`);
+            console.log("Final Result: ", start.matchResult())
+            const inGame = document.getElementById("inGame");
+            const result = document.getElementById("result");
+            inGame.textContent = "thinking"
+            result.textContent = '...'
+            setTimeout(() => {
+            inGame.textContent = `${start.getplayerOption} vs ${start.getBotOption}`
+            result.textContent = start.matchResult();
+            }, 300)
+        }
+    </script>
+</body>
+</html>
